@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KAAMSET AI for home service requests, technician offers, and bookings.">
+    <title>KAAMSET AI | Home Services</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img class="brand-logo" src="assets/kaamset-ai-logo.png" alt="KAAMSET AI">
+        </div>
+
+        <div class="preview-badge">BROWSER PREVIEW</div>
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="module-nav">
+
+            <button class="nav-item active" data-page="dashboard" type="button">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </button>
+
+            <button class="nav-item" data-page="customer-ai"
+                    data-customer-only type="button">
+                <span class="nav-icon">✦</span>
+                <span>AI Customer Assistant</span>
+            </button>
+
+            <button class="nav-item" data-page="technician-ai"
+                    data-technician-only type="button">
+                <span class="nav-icon">⚒</span>
+                <span>AI Technician Copilot</span>
+            </button>
+
+            <button class="nav-item" data-page="classifier"
+                    data-customer-only type="button">
+                <span class="nav-icon">◈</span>
+                <span>My Complaints</span>
+            </button>
+
+            <button class="nav-item" data-page="matching"
+                    data-auth-required data-customer-only type="button">
+                <span class="nav-icon">♧</span>
+                <span>Technician Offers</span>
+            </button>
+
+            <button class="nav-item" data-page="booking"
+                    data-auth-required type="button">
+                <span class="nav-icon">▤</span>
+                <span>Quotations & Booking</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span class="note-dot"></span>
+                <div>
+                    <strong>KAAMSET Workspace</strong>
+                    <small>Saved in this browser</small>
+                </div>
+            </div>
+            <p>KAAMSET AI © 2026</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">YOUR HOME, OUR PRIORITY</p>
+                <h1 id="pageHeading">Dashboard</h1>
+            </div>
+
+            <div class="topbar-right">
+                <div id="workspaceIndicator" class="workspace-indicator">
+                    <span class="status-indicator"></span>
+                    <span>Browser preview</span>
+                </div>
+                <div id="notificationWidget" class="notification-widget" data-auth-required hidden>
+                    <button id="notificationToggle" class="notification-toggle" type="button"
+                            aria-label="Notifications" aria-expanded="false"
+                            aria-controls="notificationsPanel">
+                        <span aria-hidden="true">♧</span>
+                        <span id="notificationCount" class="notification-count" hidden>0</span>
+                    </button>
+                    <section id="notificationsPanel" class="notifications-panel" aria-label="Notifications" hidden>
+                        <div class="notifications-header">
+                            <strong>Notifications</strong>
+                            <button id="markAllNotificationsRead" class="text-btn" type="button">Mark all read</button>
+                        </div>
+                        <div id="notificationsList" class="notifications-list">
+                            <p class="empty-state">No notifications yet.</p>
+                        </div>
+                        <small class="notification-note">Notifications are saved in this browser.</small>
+                    </section>
+                </div>
+                <div id="authMember" class="topbar-account" hidden>
+                    <div class="topbar-account-copy">
+                        <strong id="memberName">Your account</strong>
+                        <small id="memberGreeting"></small>
+                    </div>
+                    <button type="button" id="logoutBtn" class="text-btn">Sign Out</button>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD PAGE -->
+        <section id="dashboard-page" class="page-section active">
+<section class="panel auth-panel" data-guest-only>
+    <div class="panel-heading">
+        <div>
+            <span class="section-kicker">ACCOUNT ACCESS</span>
+            <h2>Welcome to KAAMSET</h2>
+            <p id="authStatus">Sign in or create your account to continue.</p>
+            <p class="auth-local-notice">
+                Preview only: accounts and service data are stored in this browser on this device. Do not enter a real password or sensitive personal information. This is not a shared or production service.
+            </p>
+        </div>
+    </div>
+
+    <div id="authGuest">
+        <div class="auth-switch" role="tablist" aria-label="Account access">
+            <button type="button" class="auth-switch-btn active"
+                    id="showLoginBtn" role="tab" aria-selected="true"
+                    aria-controls="loginPanel">
+                Sign In
+            </button>
+            <button type="button" class="auth-switch-btn"
+                    id="showSignupBtn" role="tab" aria-selected="false"
+                    aria-controls="signupPanel">
+                Create Account
+            </button>
+        </div>
+
+        <div id="loginPanel" class="auth-view" role="tabpanel"
+             aria-labelledby="showLoginBtn">
+            <form id="loginForm" class="form-panel auth-form">
+                <h3>Welcome back</h3>
+                <p class="auth-hint">Sign in to continue using data saved in this browser.</p>
+                <p id="loginFeedback" class="auth-feedback" role="alert" hidden></p>
+
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" autocomplete="email"
+                           placeholder="Your registered email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword"
+                           autocomplete="current-password"
+                           placeholder="Your password" required>
+                </div>
+
+                <button type="submit" class="primary-btn auth-submit">
+                    Sign In <span aria-hidden="true">→</span>
+                </button>
+            </form>
+        </div>
+
+        <div id="signupPanel" class="auth-view" role="tabpanel"
+             aria-labelledby="showSignupBtn" hidden>
+            <form id="signupForm" class="form-panel auth-form">
+                <h3>Create your account</h3>
+                <p class="auth-hint">Create a customer or technician account.</p>
+                <p id="signupFeedback" class="auth-feedback" role="alert" hidden></p>
+
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" autocomplete="name"
+                           maxlength="120" placeholder="Your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" autocomplete="email"
+                           placeholder="name@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword"
+                           autocomplete="new-password" minlength="8"
+                           placeholder="At least 8 characters" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupCity">City</label>
+                    <input type="text" id="signupCity" autocomplete="address-level2"
+                           maxlength="100" placeholder="e.g. Lahore" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupRole">Account Type</label>
+                    <select id="signupRole" required>
+                        <option value="customer">Customer</option>
+                        <option value="technician">Technician</option>
+                    </select>
+                </div>
+
+                <div id="signupSpecialtyGroup" class="form-group" hidden>
+                    <label for="signupSpecialty">Your Service Specialty</label>
+                    <select id="signupSpecialty">
+                        <option value="">Choose your trade</option>
+                        <option value="Electrician">Electrician</option>
+                        <option value="Plumber">Plumber</option>
+                        <option value="AC Repair">AC Repair</option>
+                        <option value="Carpenter">Carpenter</option>
+                        <option value="Painter">Painter</option>
+                        <option value="Appliance Repair">Appliance Repair</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="primary-btn auth-submit">
+                    Create Account <span aria-hidden="true">→</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+</section>
+
+            <div class="hero-panel" data-guest-only>
+
+                <div class="hero-content">
+                    <span class="hero-tag">WELCOME TO KAAMSET</span>
+
+                    <h2>Home services,<br>
+                        made <em>smarter.</em>
+                    </h2>
+
+                    <p>
+                        Submit service requests, review offers from matching
+                        technicians, and manage bookings in this browser-based portal.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="primary-btn"
+                        data-page="classifier"
+                        data-customer-only>
+                        Create a Complaint →
+                    </button>
+                </div>
+
+                <div class="hero-decoration">
+                    <div class="hero-circle">
+                        <span>⌂</span>
+                    </div>
+                    <span class="hero-caption">A BETTER WAY TO GET THINGS DONE</span>
+                </div>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid" data-auth-required>
+
+                <article class="stat-card">
+                    <span class="stat-label">TOTAL COMPLAINTS</span>
+                    <h3 id="totalComplaints">0</h3>
+                    <p id="totalComplaintsHelp">All submitted requests</p>
+                </article>
+
+                <article class="stat-card">
+                    <span id="pendingComplaintsLabel" class="stat-label">PENDING REQUESTS</span>
+                    <h3 id="pendingComplaints">0</h3>
+                    <p id="pendingComplaintsHelp">Awaiting service</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">TOTAL BOOKINGS</span>
+                    <h3 id="totalBookings">0</h3>
+                    <p>Booking requests created</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">COMPLETED BOOKINGS</span>
+                    <h3 id="completedBookings">0</h3>
+                    <p>Successfully completed</p>
+                </article>
+
+            </div>
+
+
+            <!-- DASHBOARD LOWER AREA -->
+            <div class="dashboard-grid" data-auth-required>
+
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-kicker">ACTIVITY</span>
+                            <h2 id="dashboardActivityHeading">Recent Complaints</h2>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="text-btn"
+                            data-page="classifier"
+                            data-customer-only>
+                            View all →
+                        </button>
+                    </div>
+
+                    <div id="dashboardComplaintsList" class="list-container">
+                        <p class="empty-state">
+                            Your recent complaints will appear here.
+                        </p>
+                    </div>
+                </section>
+
+
+                <section class="panel quick-panel">
+                    <span class="section-kicker">QUICK ACCESS</span>
+                    <h2>Get started</h2>
+
+                    <button
+                        type="button"
+                        class="quick-link"
+                        data-page="classifier"
+                        data-customer-only>
+                        <span>01</span>
+                        <div>
+                            <strong>Submit a complaint</strong>
+                            <small>Describe your service issue</small>
+                        </div>
+                        <b>→</b>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="quick-link"
+                        data-page="matching"
+                        data-customer-only>
+                        <span>02</span>
+                        <div>
+                            <strong>View technician offers</strong>
+                            <small>See technicians who respond to your request</small>
+                        </div>
+                        <b>→</b>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="quick-link"
+                        data-page="booking">
+                        <span>03</span>
+                        <div>
+                            <strong>Manage bookings</strong>
+                            <small>Review offers and bookings</small>
+                        </div>
+                        <b>→</b>
+                    </button>
+
+                </section>
+
+            </div>
+
+            <section id="technicianRequestsPanel" class="panel"
+                     data-technician-only hidden>
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-kicker">CUSTOMER REQUESTS</span>
+                        <h2>Requests for your specialty</h2>
+                    </div>
+                </div>
+                <form id="technicianSpecialtyForm" class="technician-specialty-form">
+                    <div class="form-group">
+                        <label for="technicianSpecialty">Your service specialty</label>
+                        <select id="technicianSpecialty" required>
+                            <option value="">Choose your trade</option>
+                            <option value="Electrician">Electrician</option>
+                            <option value="Plumber">Plumber</option>
+                            <option value="AC Repair">AC Repair</option>
+                            <option value="Carpenter">Carpenter</option>
+                            <option value="Painter">Painter</option>
+                            <option value="Appliance Repair">Appliance Repair</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="primary-btn">Save specialty</button>
+                    <p class="tech-filter-note" id="technicianFilterNote">
+                        Open complaints are filtered by your specialty and city.
+                    </p>
+                </form>
+                <div id="technicianRequestsList" class="list-container">
+                    <p class="empty-state">New customer complaints will appear here.</p>
+                </div>
+                <div class="technician-offers-section">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-kicker">CUSTOMER DECISIONS</span>
+                            <h2>Your quotations &amp; status</h2>
+                            <p>Review the quotations you have sent and their current status.</p>
+                        </div>
+                    </div>
+                    <div id="technicianQuotesList" class="list-container">
+                        <p class="empty-state">Quotations you send and their status will appear here.</p>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+
+
+        <!-- COMPLAINT CLASSIFIER PAGE -->
+        <section id="classifier-page" class="page-section hidden"
+                 data-customer-only>
+
+            <div class="page-intro">
+                <span class="section-kicker">CUSTOMER PORTAL · NEW REQUEST</span>
+                <h2>What needs fixing?</h2>
+                <p>
+                    Add your service issue and preferred visit details. Your
+                    request is shared with matching technicians in your city.
+                    Compare their price, availability, service area, and
+                    requirements when they respond.
+                </p>
+            </div>
+
+
+            <div class="content-grid">
+
+                <section class="panel form-panel" data-customer-only>
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-kicker">SERVICE REQUEST</span>
+                            <h2>Describe the problem</h2>
+                        </div>
+                        <span class="step-number">01</span>
+                    </div>
+
+                    <form id="complaintForm">
+
+                        <div class="form-group">
+                            <label for="complaintTitle">Complaint Title</label>
+                            <input
+                                type="text"
+                                id="complaintTitle"
+                                placeholder="e.g. Water leakage in kitchen"
+                                maxlength="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="complaintDescription">Describe Your Issue</label>
+                            <textarea
+                                id="complaintDescription"
+                                rows="5"
+                                placeholder="Explain the problem in detail..."
+                                maxlength="1000"
+                                required></textarea>
+                            <button type="button" class="secondary-btn ai-inline-action" id="analyzeComplaintBtn">
+                                Analyze with KAAMSET AI
+                            </button>
+                            <p id="complaintAiFeedback" class="ai-feedback" role="status" hidden></p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="complaintCity">City</label>
+                            <input
+                                type="text"
+                                id="complaintCity"
+                                placeholder="e.g. Lahore"
+                                maxlength="60"
+                                required>
+                        </div>
+<div class="form-group">
+    <label for="complaintNeighborhood">Neighborhood / Area</label>
+    <input
+        type="text"
+        id="complaintNeighborhood"
+        placeholder="e.g. Johar Town"
+        maxlength="100"
+        required>
+</div>
+
+<div class="form-group">
+    <label for="complaintAddress">Complete Service Address</label>
+    <textarea
+        id="complaintAddress"
+        rows="3"
+        placeholder="House number, street and area..."
+        maxlength="500"
+        required></textarea>
+</div>
+
+<div class="form-group">
+    <label for="complaintDate">Preferred Service Date</label>
+    <input
+        type="date"
+        id="complaintDate"
+        required>
+</div>
+
+<div class="form-group">
+    <label for="complaintTimeSlot">Preferred Time</label>
+    <select id="complaintTimeSlot" required>
+        <option value="">Select time</option>
+        <option value="morning">Morning</option>
+        <option value="afternoon">Afternoon</option>
+        <option value="evening">Evening</option>
+    </select>
+</div>
+                        <div class="form-group">
+    <label for="complaintCategory">Service Category</label>
+    <select id="complaintCategory" required>
+        <option value="">Select Service Category</option>
+        <option value="Electrician">Electrician</option>
+        <option value="Plumber">Plumber</option>
+        <option value="AC Repair">AC Repair</option>
+        <option value="Carpenter">Carpenter</option>
+        <option value="Painter">Painter</option>
+        <option value="Appliance Repair">Appliance Repair</option>
+    </select>
+</div>
+                        <button type="submit" class="primary-btn">
+                            Submit Complaint →
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <section class="panel result-panel">
+
+                    <span class="section-kicker">ANALYSIS</span>
+                    <h2>AI complaint analysis</h2>
+
+                    <div id="classificationResult" class="result-container">
+                        <div class="result-placeholder">
+                            <div class="placeholder-icon">◈</div>
+                            <p>
+                                Run local complaint analysis with safety checks.
+                            </p>
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <section class="panel history-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-kicker">YOUR RECORDS</span>
+                        <h2>Requests &amp; technician quotations</h2>
+                    </div>
+                </div>
+
+                <div id="complaintsList" class="list-container">
+                    <p class="empty-state">No complaints submitted yet.</p>
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- TECHNICIAN MATCHING PAGE -->
+        <section id="matching-page" class="page-section hidden" data-auth-required data-customer-only>
+
+            <div class="page-intro">
+                <span class="section-kicker">SERVICE DISCOVERY</span>
+                <h2>Technicians who responded.</h2>
+                <p>
+                    Technician details appear here only after they send an offer for one of your requests.
+                </p>
+            </div>
+
+
+            <section class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-kicker">YOUR REQUESTS</span>
+                        <h2>Available offers</h2>
+                    </div>
+                    <span class="step-number">02</span>
+                </div>
+
+
+                <div class="filter-row">
+
+                    <div class="form-group">
+                        <label for="technicianSearch">Search offers</label>
+                        <input
+                            type="search"
+                            id="technicianSearch"
+                            placeholder="Search name, city or service...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="technicianCategory">Filter service category</label>
+                        <select id="technicianCategory">
+                            <option value="All Categories">All Categories</option>
+                            <option value="Electrician">Electrician</option>
+                            <option value="Plumber">Plumber</option>
+                            <option value="AC Repair">AC Repair</option>
+                            <option value="Appliance Repair">Appliance Repair</option>
+                            <option value="Carpenter">Carpenter</option>
+                            <option value="Painter">Painter</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <div id="techniciansList" class="technicians-grid">
+                    <p class="empty-state">
+                        Technician details will appear after a response to your request.
+                    </p>
+                </div>
+
+
+            </section>
+
+        </section>
+
+
+        <!-- QUOTATIONS AND BOOKING PAGE -->
+        <section id="booking-page" class="page-section hidden" data-auth-required>
+
+            <div class="page-intro">
+                <span class="section-kicker">SERVICE MANAGEMENT</span>
+                <h2>From quotation to booking.</h2>
+                <p>
+                    Send a priced offer with availability and service details.
+                    Customers can accept an offer before requesting a booking.
+                </p>
+            </div>
+
+
+            <div class="content-grid">
+
+                <!-- QUOTATION FORM -->
+                <section class="panel form-panel" data-technician-only>
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-kicker">COST ESTIMATION</span>
+                            <h2>Create Quotation</h2>
+                        </div>
+                        <span class="step-number">03</span>
+                    </div>
+
+
+                    <form id="quotationForm">
+
+                        <div class="form-group">
+                            <label for="quoteComplaintId">Matching open request</label>
+                            <select id="quoteComplaintId" required>
+                                <option value="">Select matching open request</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quoteLabor">Labor Cost (PKR)</label>
+                            <input
+                                type="number"
+                                id="quoteLabor"
+                                min="0"
+                                max="9999999999.99"
+                                step="0.01"
+                                placeholder="0"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quoteMaterial">Material Cost (PKR)</label>
+                            <input
+                                type="number"
+                                id="quoteMaterial"
+                                min="0"
+                                max="9999999999.99"
+                                step="0.01"
+                                placeholder="0"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quoteAdditionalCharges">Additional Service Charges (PKR)</label>
+                            <input type="number" id="quoteAdditionalCharges" min="0"
+                                   max="9999999999.99" step="0.01" value="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quoteEstimatedDuration">Estimated Duration</label>
+                            <input type="text" id="quoteEstimatedDuration" maxlength="100"
+                                   placeholder="e.g. 2–3 hours">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quoteAvailableDate">Available Date</label>
+                            <input type="date" id="quoteAvailableDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quoteAvailableTime">Available Time</label>
+                            <select id="quoteAvailableTime" required>
+                                <option value="">Select a time slot</option>
+                                <option value="morning">Morning</option>
+                                <option value="afternoon">Afternoon</option>
+                                <option value="evening">Evening</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quoteServiceArea">Service Area</label>
+                            <input type="text" id="quoteServiceArea" maxlength="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quoteRequirements">Requirements</label>
+                            <textarea id="quoteRequirements" rows="3" maxlength="500" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quoteMessage">Message (optional)</label>
+                            <textarea id="quoteMessage" rows="2" maxlength="500"></textarea>
+                        </div>
+
+                        <div class="quotation-total">
+                            <span>Estimated Total</span>
+                            <strong id="quotationTotal">PKR 0</strong>
+                        </div>
+
+                        <button type="submit" class="primary-btn">
+                            Generate Quotation →
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <!-- BOOKING FORM -->
+                <section class="panel form-panel" data-customer-only>
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-kicker">SERVICE REQUEST</span>
+                            <h2>Create Booking</h2>
+                        </div>
+                        <span class="step-number">04</span>
+                    </div>
+
+
+                    <form id="bookingForm">
+
+                        <div class="form-group">
+                            <label for="bookingComplaintId">Request with an accepted quotation</label>
+                            <select id="bookingComplaintId" required>
+                                <option value="">Select a request with an accepted quotation</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bookingTechnicianId">Accepted quotation</label>
+                            <select id="bookingTechnicianId" required>
+                                <option value="">Select accepted quotation</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bookingDate">Preferred Date</label>
+                            <input
+                                type="date"
+                                id="bookingDate"
+                                required>
+                        </div>
+
+                        <button type="submit" class="primary-btn">
+                            Submit Booking Request →
+                        </button>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+
+            <!-- QUOTATION HISTORY -->
+            <section class="panel history-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-kicker">COST RECORDS</span>
+                        <h2>Quotation History</h2>
+                    </div>
+                </div>
+
+                <div id="quotationsList" class="list-container">
+                    <p class="empty-state">No quotations created yet.</p>
+                </div>
+
+            </section>
+
+
+            <!-- BOOKING HISTORY -->
+            <section class="panel history-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-kicker">SERVICE RECORDS</span>
+                        <h2>Booking History</h2>
+                    </div>
+                </div>
+
+                <div id="bookingsList" class="list-container">
+                    <p class="empty-state">No bookings created yet.</p>
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- CUSTOMER AI ASSISTANT -->
+        <section id="customer-ai-page" class="page-section hidden" data-auth-required data-customer-only>
+            <div class="page-intro">
+                <span class="section-kicker">KAAMSET CUSTOMER INTELLIGENCE ASSISTANT</span>
+                <h2>Your home-service advisor.</h2>
+                <p>Understand a repair issue, compare real offers, get help with your bookings, and review completed-service history.</p>
+            </div>
+
+            <div id="customerAILocalStatus" class="ai-local-status" role="status" aria-live="polite">
+                Customer Assistant uses built-in rules and local browser data only.
+            </div>
+            <p class="ai-privacy-note">
+                This assistant uses local keyword rules and the records already in this browser. Your complaint and chat messages are not sent to an external AI service. Guidance is informational, not a diagnosis or substitute for an onsite professional.
+            </p>
+
+            <section class="panel ai-tool-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-kicker">COMPLAINT UNDERSTANDING</span>
+                        <h2>Describe a home repair issue</h2>
+                        <p>Local rules recognize common English, Urdu, and Roman Urdu repair descriptions and safety phrases.</p>
+                    </div>
+                </div>
+                <form id="customerAiAnalysisForm" class="ai-form">
+                    <div class="form-group">
+                        <label for="customerAiComplaintText">What is happening?</label>
+                        <textarea id="customerAiComplaintText" rows="4" maxlength="1800"
+                                  placeholder="For example: Mera AC thandi hawa nahi de raha." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerAiComplaintCategory">Selected category (optional)</label>
+                        <select id="customerAiComplaintCategory">
+                            <option value="">Let local rules suggest a category</option>
+                            <option value="Electrician">Electrician</option>
+                            <option value="Plumber">Plumber</option>
+                            <option value="AC Repair">AC Repair</option>
+                            <option value="Carpenter">Carpenter</option>
+                            <option value="Painter">Painter</option>
+                            <option value="Appliance Repair">Appliance Repair</option>
+                        </select>
+                    </div>
+                    <div class="ai-actions">
+                        <button type="submit" class="primary-btn">Analyze complaint</button>
+                        <button type="button" class="secondary-btn" id="useCustomerAiAnalysisBtn" hidden>
+                            Use in a service request
+                        </button>
+                    </div>
+                </form>
+                <p id="customerAiAnalysisFeedback" class="ai-feedback" role="status" hidden></p>
+                <div id="customerAiAnalysisResult" class="ai-result" aria-live="polite">
+                    <p class="empty-state">Your local rule-based analysis will appear here.</p>
+                </div>
+            </section>
+
+            <div class="ai-tool-grid">
+                <section class="panel ai-tool-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-kicker">TECHNICIAN MATCHING</span>
+                            <h2>Rank actual offers</h2>
+                            <p>Recommendations use quotations and technician details already in this browser.</p>
+                        </div>
+                    </div>
+                    <form id="customerAiRecommendationForm" class="ai-form">
+                        <div class="form-group">
+                            <label for="customerAiRecommendationRequest">Your request</label>
+                            <select id="customerAiRecommendationRequest" required>
+                                <option value="">Select a request</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="primary-btn">Recommend technicians</button>
+                    </form>
+                    <div id="customerAiRecommendationResult" class="ai-result" aria-live="polite">
+                        <p class="empty-state">Actual submitted offers will be ranked after you select a request.</p>
+                    </div>
+                </section>
+
+                <section class="panel ai-tool-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-kicker">QUOTATION ANALYSIS</span>
+                            <h2>Compare technician offers</h2>
+                            <p>Comparison uses only the submitted prices, timing, requirements, and details.</p>
+                        </div>
+                    </div>
+                    <form id="customerAiQuoteForm" class="ai-form">
+                        <div class="form-group">
+                            <label for="customerAiQuoteRequest">Request to compare</label>
+                            <select id="customerAiQuoteRequest" required>
+                                <option value="">Select a request</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="primary-btn">Compare quotations</button>
+                    </form>
+                    <div id="customerAiQuoteResult" class="ai-result" aria-live="polite">
+                        <p class="empty-state">Your actual quotations will be compared here.</p>
+                    </div>
+                </section>
+
+                <section class="panel ai-tool-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-kicker">MAINTENANCE ADVISOR</span>
+                            <h2>Preventive maintenance tips</h2>
+                            <p>Choose a service category for general upkeep guidance. Tips are not based on personal service records.</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerAiMaintenanceCategory">Service category</label>
+                        <select id="customerAiMaintenanceCategory">
+                            <option value="">Choose a category</option>
+                            <option value="all">All categories</option>
+                            <option value="Electrician">Electrician</option>
+                            <option value="Plumber">Plumber</option>
+                            <option value="AC Repair">AC Repair</option>
+                            <option value="Carpenter">Carpenter</option>
+                            <option value="Painter">Painter</option>
+                            <option value="Appliance Repair">Appliance Repair</option>
+                        </select>
+                    </div>
+                    <div id="customerAiMaintenanceResult" class="ai-result" aria-live="polite">
+                        <p class="empty-state">Choose a category to see general preventive maintenance tips.</p>
+                    </div>
+                </section>
+            </div>
+
+            <section class="panel ai-chat-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-kicker">CUSTOMER CHAT &amp; BOOKING ASSISTANCE</span>
+                        <h2>Chat with your home-service advisor</h2>
+                        <p>Ask about symptoms, your requests, quotations, or booking status.</p>
+                    </div>
+                    <button type="button" class="text-btn" id="clearCustomerAiChatBtn">Clear conversation</button>
+                </div>
+                <div class="form-group ai-language-choice">
+                    <label for="customerAiResponseLanguage">Response language</label>
+                    <select id="customerAiResponseLanguage">
+                        <option value="auto">Match my language</option>
+                        <option value="English">English</option>
+                        <option value="Roman Urdu">Roman Urdu</option>
+                    </select>
+                </div>
+                <div class="ai-suggestions" aria-label="Suggested questions">
+                    <button type="button" class="ai-suggestion" data-customer-ai-suggestion="My AC is running but not cooling. What safe details should I check?">AC not cooling</button>
+                    <button type="button" class="ai-suggestion" data-customer-ai-suggestion="Mera kitchen ka pipe leak ho raha hai. Main safely kya karoon?">Pipe leak</button>
+                    <button type="button" class="ai-suggestion" data-customer-ai-suggestion="What is the status of my service requests and bookings?">My booking status</button>
+                </div>
+                <div id="customerAiChatMessages" class="ai-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+                    <p class="empty-state">Welcome. Ask about a repair issue, quotation, or booking. For immediate danger, contact local emergency services.</p>
+                </div>
+                <div id="customerAiTypingIndicator" class="ai-typing-indicator" role="status" hidden>
+                    Checking local repair and safety rules…
+                </div>
+                <form id="customerAiChatForm" class="ai-chat-form">
+                    <label class="sr-only" for="customerAiChatInput">Message KAAMSET Customer Intelligence Assistant</label>
+                    <textarea id="customerAiChatInput" rows="2" maxlength="1200"
+                              placeholder="Describe the issue or ask a question…" required></textarea>
+                    <div class="ai-chat-controls">
+                        <label class="ai-mode-control" for="customerAiChatMode">Assistant mode</label>
+                        <select id="customerAiChatMode">
+                            <option value="customerChat">Home-service advisor</option>
+                            <option value="customerTroubleshoot">Troubleshooting</option>
+                            <option value="customerBookingHelp">Booking assistance</option>
+                        </select>
+                        <button type="submit" class="primary-btn" id="sendCustomerAiChatBtn">Send</button>
+                    </div>
+                </form>
+            </section>
+        </section>
+
+        <!-- TECHNICIAN AI COPILOT -->
+        <section id="technician-ai-page" class="page-section hidden" data-auth-required data-technician-only>
+            <div class="page-intro">
+                <span class="section-kicker">KAAMSET TECHNICIAN COPILOT</span>
+                <h2>Your professional work assistant.</h2>
+                <p>Analyze assigned jobs, prepare customer-ready quotation drafts from your own figures, and organize actual work records.</p>
+            </div>
+            <div id="technicianAILocalStatus" class="ai-local-status" role="status" aria-live="polite">
+                Technician Copilot uses built-in guidance and local browser records only.
+            </div>
+            <p class="ai-privacy-note">
+                This copilot uses the selected job and local rule sets only. Job details are not sent online. Follow your training and applicable safety procedures.
+            </p>
+
+            <section class="panel ai-tool-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-kicker">ASSIGNED JOB ANALYSIS</span>
+                        <h2>Review a customer-reported issue</h2>
+                        <p>Only accepted offers or bookings assigned to this technician appear here.</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="technicianAiJobSelect">Assigned job</label>
+                    <select id="technicianAiJobSelect" required>
+                        <option value="">Select an assigned job</option>
+                    </select>
+                </div>
+                <div class="ai-actions">
+                    <button type="button" class="primary-btn" id="technicianAiAnalyzeJobBtn">Analyze job</button>
+                    <button type="button" class="secondary-btn" id="technicianAiDiagnosticsBtn">Diagnostic considerations</button>
+                </div>
+                <div id="technicianAiJobAnalysisResult" class="ai-result" aria-live="polite">
+                    <p class="empty-state">Select an assigned job to review its reported symptoms.</p>
+                </div>
+                <div id="technicianAiDiagnosticsResult" class="ai-result" aria-live="polite">
+                    <p class="empty-state">Safe inspection priorities will appear here after analysis.</p>
+                </div>
+            </section>
+
+            <div class="ai-tool-grid">
+                <section class="panel ai-tool-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-kicker">SMART QUOTATION DRAFT</span>
+                            <h2>Prepare a customer-ready quote</h2>
+                            <p>The local assistant prepares customer-ready wording. You enter all amounts and duration; KAAMSET validates and calculates the total.</p>
+                        </div>
+                    </div>
+                    <form id="technicianAiQuoteForm" class="ai-form">
+                        <div class="form-group">
+                            <label for="technicianAiQuoteRequest">Matching request</label>
+                            <select id="technicianAiQuoteRequest" required>
+                                <option value="">Select a request</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="technicianAiQuoteLabor">Labor charges (PKR)</label>
+                            <input id="technicianAiQuoteLabor" type="number" min="0" max="9999999999.99" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="technicianAiQuoteMaterials">Material costs (PKR)</label>
+                            <input id="technicianAiQuoteMaterials" type="number" min="0" max="9999999999.99" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="technicianAiQuoteAdditional">Additional service charges (PKR)</label>
+                            <input id="technicianAiQuoteAdditional" type="number" min="0" max="9999999999.99" step="0.01" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="technicianAiQuoteDuration">Estimated duration (technician-provided)</label>
+                            <input id="technicianAiQuoteDuration" type="text" maxlength="100" placeholder="e.g. 2–3 hours" required>
+                        </div>
+                        <p id="technicianAiQuoteTotal" class="quotation-total">PKR 0</p>
+                        <button type="submit" class="primary-btn">Draft quotation wording</button>
+                    </form>
+                    <div id="technicianAiQuoteResult" class="ai-result" aria-live="polite">
+                        <p class="empty-state">The local assistant uses only the prices and duration you enter.</p>
+                    </div>
+                    <button type="button" class="secondary-btn" id="applyTechnicianAiQuoteBtn" hidden>
+                        Use this draft in the quotation form
+                    </button>
+                </section>
+
+                <section class="panel ai-tool-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-kicker">CUSTOMER COMMUNICATION</span>
+                            <h2>Draft a professional message</h2>
+                            <p>Generate wording in English or Roman Urdu using the selected job status.</p>
+                        </div>
+                    </div>
+                    <form id="technicianAiMessageForm" class="ai-form">
+                        <div class="form-group">
+                            <label for="technicianAiMessageJob">Assigned job</label>
+                            <select id="technicianAiMessageJob" required>
+                                <option value="">Select an assigned job</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="technicianAiMessagePurpose">Message purpose</label>
+                            <select id="technicianAiMessagePurpose" required>
+                                <option value="booking_confirmation">Booking confirmation</option>
+                                <option value="information_request">Request more information</option>
+                                <option value="arrival_notice">Arrival notification</option>
+                                <option value="job_completion">Job completion</option>
+                                <option value="quotation_explanation">Explain a quotation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="technicianAiMessageLanguage">Language</label>
+                            <select id="technicianAiMessageLanguage">
+                                <option value="English">English</option>
+                                <option value="Roman Urdu">Roman Urdu</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="technicianAiMessageContext">Optional details (no private contact/address)</label>
+                            <textarea id="technicianAiMessageContext" rows="3" maxlength="500"></textarea>
+                        </div>
+                        <button type="submit" class="primary-btn">Draft customer message</button>
+                    </form>
+                    <div id="technicianAiMessageResult" class="ai-result" aria-live="polite">
+                        <p class="empty-state">Your message draft will appear here.</p>
+                    </div>
+                </section>
+
+                <section class="panel ai-tool-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-kicker">WORK MANAGEMENT</span>
+                            <h2>Review jobs and pending offers</h2>
+                            <p>Priorities are based only on actual assigned jobs, status, supplied urgency, and dates.</p>
+                        </div>
+                    </div>
+                    <button type="button" class="primary-btn" id="technicianAiWorkloadBtn">Summarize my workload</button>
+                    <div id="technicianAiWorkloadResult" class="ai-result" aria-live="polite">
+                        <p class="empty-state">Your available work records will be summarized here.</p>
+                    </div>
+                </section>
+
+                <section class="panel ai-tool-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-kicker">TRADE KNOWLEDGE</span>
+                            <h2>Ask about your specialty</h2>
+                            <p>Educational guidance only; follow professional training and safety procedures.</p>
+                        </div>
+                    </div>
+                    <form id="technicianAiKnowledgeForm" class="ai-form">
+                        <div class="form-group">
+                            <label for="technicianAiKnowledgeQuestion">Question</label>
+                            <textarea id="technicianAiKnowledgeQuestion" rows="3" maxlength="1200" required></textarea>
+                        </div>
+                        <button type="submit" class="primary-btn">Ask Technician Copilot</button>
+                    </form>
+                    <div id="technicianAiKnowledgeResult" class="ai-result" aria-live="polite">
+                        <p class="empty-state">Ask a trade question to receive safe educational guidance.</p>
+                    </div>
+                </section>
+            </div>
+
+            <section class="panel ai-chat-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-kicker">TECHNICIAN CHAT</span>
+                        <h2>Talk with Technician Copilot</h2>
+                        <p>Get guidance for your trade or selected assigned job.</p>
+                    </div>
+                    <button type="button" class="text-btn" id="clearTechnicianAiChatBtn">Clear conversation</button>
+                </div>
+                <div class="form-group ai-language-choice">
+                    <label for="technicianAiChatLanguage">Response language</label>
+                    <select id="technicianAiChatLanguage">
+                        <option value="auto">Match my language</option>
+                        <option value="English">English</option>
+                        <option value="Roman Urdu">Roman Urdu</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="technicianAiChatJob">Optional assigned job context</label>
+                    <select id="technicianAiChatJob">
+                        <option value="">No specific job</option>
+                    </select>
+                </div>
+                <div class="ai-suggestions" aria-label="Suggested technician questions">
+                    <button type="button" class="ai-suggestion" data-technician-ai-suggestion="What information should I confirm before assessing this repair?">Questions to ask</button>
+                    <button type="button" class="ai-suggestion" data-technician-ai-suggestion="Help me prioritize my assigned jobs using their current status and urgency.">Prioritize jobs</button>
+                    <button type="button" class="ai-suggestion" data-technician-ai-suggestion="Explain a safe inspection approach for my trade without hazardous repair steps.">Safe inspection</button>
+                </div>
+                <div id="technicianAiChatMessages" class="ai-chat-messages" role="log" aria-live="polite">
+                    <p class="empty-state">Welcome to Technician Copilot. Choose a job context if relevant, then ask a question.</p>
+                </div>
+                <div id="technicianAiTypingIndicator" class="ai-typing-indicator" role="status" hidden>
+                    Checking trade-specific guidance…
+                </div>
+                <form id="technicianAiChatForm" class="ai-chat-form">
+                    <label class="sr-only" for="technicianAiChatInput">Message KAAMSET Technician Copilot</label>
+                    <textarea id="technicianAiChatInput" rows="2" maxlength="1200" placeholder="Ask a work or trade question…" required></textarea>
+                    <div class="ai-chat-controls">
+                        <span class="ai-mode-control">Technician Copilot</span>
+                        <button type="submit" class="primary-btn" id="sendTechnicianAiChatBtn">Send</button>
+                    </div>
+                </form>
+            </section>
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <div class="footer-brand">
+                <img class="footer-logo" src="assets/kaamset-ai-logo.png" alt="KAAMSET AI">
+                <p>Making home services more organized.</p>
+            </div>
+            <span>Browser preview · Not a live service</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST NOTIFICATIONS -->
+<div
+    id="toastContainer"
+    class="toast-container"
+    aria-live="polite"
+    aria-atomic="true">
+</div>
+
+
+<!-- APPLICATION JAVASCRIPT -->
+<script src="ai/knowledgeBase.js"></script>
+<script src="ai/classifier.js"></script>
+<script src="ai/responseEngine.js"></script>
+<script src="ai/customerEngine.js"></script>
+<script src="ai/technicianEngine.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
